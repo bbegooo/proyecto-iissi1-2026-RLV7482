@@ -748,6 +748,51 @@ SeguimientosAdopcion(seguimientoAdopcionId, adopcionId, empleadoId, diasDesdeAdo
 ```
 ### Hotel
 ```
+Reservas( reservaId, animalId,numeroHabitacion, fechaEntrada, fechaSalida, estado, precioTotal, fechaCancelacion, importeCancelacion, numeroNoches)
+ PK(reservaId)
+ AK(reservaID)
+ FK(numeroHabitacion)/Habitaciones
+
+Habitaciones(numeroHabitacion,nombreTipoHabitacion)
+ PK(numeroHabitacion)
+ AK(numeroHabitacion)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+
+TiposHabitaciones(nombreTipoHabitacion, tamañosPermitidos, tarifaPorNoche)
+ PK(nombreTipoHabitacion)
+ AK(nombreTipoHabitacion)
+
+Especies(nombreEspecie)
+ PK(nombreEspecie)
+ AK(nombreEspecie)
+
+EspeciesTiposHabitaciones(especieTipoHabitacionId, nombreTipoHabitacion, nombreEspecie, cantidad)
+ PK(especieTipoHabitacion)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+ FK(nombreEspecie)/Especies
+
+TiposVacunas(nombreTipoVacuna)
+ PK(nombreTipoVacuna)
+
+EspeciesTiposVacunas(especieTipoVacunaId, nombreEspecie, nombreTipoVacuna)
+ PK(especieTipoVacuna)
+ FK(nombreEspecie)/Especies
+ FK(nombreTipoVacuna)/TiposVacunas
+
+Animales(animalId, especieId, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(especieId)/Especies
+  FK(clienteId)/Clientes
+
+ServiciosContratados(servicioContratadoId, reservaId, fecha, precio)
+ PK(servicioContratadoId)
+ FK(reservaId)/Reservas
+
+Incidencias(incidenciaId, reservaId, usuarioId, fechaHora, tipo, descripcion)
+ PK(incidenciaId)
+ FK(reservaId)/Reservas
+ FK(usuarioId)/Empleados
+
  
 
 ```
