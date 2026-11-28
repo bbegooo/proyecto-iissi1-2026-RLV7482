@@ -681,7 +681,7 @@ Realización de la matriz de trazabilidad para los requisitos funcionales, negoc
 ### 7.1. Relaciones Obtenidas al aplicar la transformación del modelo conceptual
 Notación: PK para la clave primaria, AK para las claves alternativas, FK para las claves ajenas. Las claves ajenas tienen el mismo nombre que la clave primaria a la que apuntan
 
-### Usuarios (jerarquía Usuario, {Total, Disjunta})
+### Usuarios (jerarquía Usuario, {Completa, Conjunta})
 ```
 Usuarios(usuarioId, dni, nombre, apellidos, email, telefono, fechaNacimiento)
   PK(usuarioId)
