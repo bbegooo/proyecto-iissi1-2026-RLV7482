@@ -683,9 +683,10 @@ Notación: PK para la clave primaria, AK para las claves alternativas, FK para l
 
 ### Usuarios (jerarquía Usuario, {Completa, Conjunta})
 ```
-Usuarios(usuarioId, dni, nombre, apellidos, email, telefono)
+Usuarios(usuarioId, dni, nombre, apellidos, email, telefono, fechaNacimiento)
   PK(usuarioId)
-  AK(dni, email)
+  AK(dni)
+  AK(email)
 
 Clientes(usuarioId)
   PK(usuarioId)
@@ -698,21 +699,18 @@ Empleados(usuarioId, rol)
 ```
 ### Venta
 ```
-Ventas(ventaId, usuarioId, fechaHora, total, métodoPago)
+Ventas(ventaId, clienteId, empleadoId, fechaHora, total, metodoPago)
  PK(ventaId)
- AK(ventaId)
- FK(usuarioId)/Clientes
- FK(usuarioId)/Empleados
+ FK(clienteId)/Clientes(usuarioId)
+ FK(empleadoId)/Empleados(usuarioId)
 
 LineasVentas(lineaVentaId,ventaId, productoId, cantidad, precio)
  PK(lineaVentaId)
- AK(lineaVentaId)
  FK(ventaId)/Ventas
  FK(productoId)/Productos
 
 Productos(productoId, categoriaProductoId,nombre, descripcion, precio, stock)
  PK(productoId)
- AK(productoId)
  FK(categoriaProductoId)/CategoriasProductos
 
 CategoriasProductos(categoriaProductoId, nombre)
@@ -748,26 +746,28 @@ SeguimientosAdopcion(seguimientoAdopcionId, adopcionId, empleadoId, diasDesdeAdo
 ```
 ### Hotel
 ```
-Reservas( reservaId, animalId,numeroHabitacion, fechaEntrada, fechaSalida, estado, precioTotal, fechaCancelacion, importeCancelacion, numeroNoches)
+Reservas( reservaId, usuarioId, animalId,numeroHabitacion, fechaEntrada, fechaSalida, estado, precioTotal, fechaCancelacion, importeCancelacion, numeroNoches)
  PK(reservaId)
- AK(reservaID)
  FK(numeroHabitacion)/Habitaciones
+ FK(usuarioId)/Clientes
+ FK(animalId)/Animales
 
 Habitaciones(numeroHabitacion,nombreTipoHabitacion)
  PK(numeroHabitacion)
- AK(numeroHabitacion)
  FK(nombreTipoHabitacion)/TiposHabitaciones
 
 TiposHabitaciones(nombreTipoHabitacion, tamañosPermitidos, tarifaPorNoche)
  PK(nombreTipoHabitacion)
- AK(nombreTipoHabitacion)
+
+TamañosPermitidosHabitacion(nombreTipoHabitacion, tamaño)
+ PK(nombreTipoHabitacion, tamaño)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
 
 Especies(nombreEspecie)
  PK(nombreEspecie)
- AK(nombreEspecie)
 
-EspeciesTiposHabitaciones(especieTipoHabitacionId, nombreTipoHabitacion, nombreEspecie, cantidad)
- PK(especieTipoHabitacion)
+EspeciesTiposHabitaciones(especieTipoHabitacionId, nombreTipoHabitacion, nombreEspecie)
+ PK(especieTipoHabitacionId)
  FK(nombreTipoHabitacion)/TiposHabitaciones
  FK(nombreEspecie)/Especies
 
@@ -775,13 +775,13 @@ TiposVacunas(nombreTipoVacuna)
  PK(nombreTipoVacuna)
 
 EspeciesTiposVacunas(especieTipoVacunaId, nombreEspecie, nombreTipoVacuna)
- PK(especieTipoVacuna)
+ PK(especieTipoVacunaId)
  FK(nombreEspecie)/Especies
  FK(nombreTipoVacuna)/TiposVacunas
 
-Animales(animalId, especieId, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+Animales(animalId, nombreEspecie, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
   PK(animalId)
-  FK(especieId)/Especies
+  FK(nombreEspecie)/Especies
   FK(clienteId)/Clientes
 
 ServiciosContratados(servicioContratadoId, reservaId, fecha, precio)
