@@ -683,7 +683,7 @@ Notación: PK para la clave primaria, AK para las claves alternativas, FK para l
 
 ### Usuarios (jerarquía Usuario, {Completa, Conjunta})
 ```
-Usuarios(usuarioId, dni, nombre, apellidos, email, telefono, fechaNacimiento)
+Usuarios(usuarioId, dni, nombre, apellidos, email, telefono)
   PK(usuarioId)
   AK(dni, email)
 
