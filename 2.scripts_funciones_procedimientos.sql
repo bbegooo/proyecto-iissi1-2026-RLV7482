@@ -1,11 +1,15 @@
--- R.F.04 (Consultar el historial y gasto de compras de un cliente)
+-- =====================================================
+-- FUNCIONES - My Little Pets Shop (MariaDB)
+-- =====================================================
 
+-- R.F.04 (Gasto total de compras de un cliente)
+-- Recibe el id de Usuarios (Ventas.usuarioId apunta a Usuarios)
 DELIMITER //
 CREATE OR REPLACE FUNCTION fTotalComprasCliente(pUsuarioId INT)
-RETURNS DOUBLE
+RETURNS DECIMAL(10, 2)
 READS SQL DATA
 BEGIN
-  DECLARE vTotal Double;
+  DECLARE vTotal DECIMAL(10, 2);
   SELECT COALESCE(SUM(total), 0)
   INTO vTotal
   FROM Ventas
@@ -14,37 +18,41 @@ BEGIN
 END//
 DELIMITER ;
 
--- Para llamar la funcion de R.F.04
+-- Llamada:
 -- SELECT u.nombre, u.apellidos, fTotalComprasCliente(u.id) AS totalGastado
--- FROM Usuario u
+-- FROM Usuarios u
 -- JOIN Clientes c ON c.usuarioId = u.id;
 
--- R.F.08(Adopciones realizadas por un cliente)
 
+-- R.F.08 (Adopciones realizadas por un cliente)
+-- Recibe el id de Usuarios (SolicitudAdopcion.usuarioId apunta a Usuarios)
 DELIMITER //
-CREATE OR REPLACE FUNCTION fAdoptantesClientes(pUsuarioId INT)
+CREATE OR REPLACE FUNCTION fNumAdopcionesCliente(pUsuarioId INT)
 RETURNS INT
 READS SQL DATA
-BEGIN 
+BEGIN
   DECLARE vAdopciones INT;
   SELECT COUNT(*)
   INTO vAdopciones
   FROM Adopcion a
-  JOIN SolicitudAdopcion s On s.id = a.solicitudId
-  WHERE s.usuarioId = pUsuarioId;
+  JOIN SolicitudAdopcion s ON s.id = a.solicitudId
+  WHERE s.usuarioId = pUsuarioId
+    AND s.estado = 'aprobada';
   RETURN vAdopciones;
-END //
+END//
 DELIMITER ;
 
--- Para llamar a la funcion R.F.08 
--- SELECT id, nombre, fAdopcionCliente(id) AS numAdopciones
--- FROM Usuarios;
+-- Llamada:
+-- SELECT u.id, u.nombre, fNumAdopcionesCliente(u.id) AS numAdopciones
+-- FROM Usuarios u
+-- JOIN Clientes c ON c.usuarioId = u.id;
 
--- R.F.12 (reservas realizadas por un cliente)
 
+-- R.F.12 (Reservas realizadas por un cliente)
+-- Recibe el id de Clientes (Reservas.clienteId apunta a Clientes)
 DELIMITER //
-CREATE OR REPLACE FUNCTION fNumReservasCliente(pCliente(pClienteId INT)
-RETURN INT
+CREATE OR REPLACE FUNCTION fNumReservasCliente(pClienteId INT)
+RETURNS INT
 READS SQL DATA
 BEGIN
   DECLARE vReservas INT;
@@ -57,18 +65,18 @@ BEGIN
 END//
 DELIMITER ;
 
--- Para llamar a la funcion de R.F.12
+-- Llamada:
 -- SELECT id, fNumReservasCliente(id) AS totalReservas
 -- FROM Clientes;
 
--- R.F.15 (incidencias de estancia/reserva)
 
+-- R.F.15 (Incidencias de una estancia/reserva)
 DELIMITER //
 CREATE OR REPLACE FUNCTION fNumIncidenciasReserva(pReservaId INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
-  DECLATE vTotal INT;
+  DECLARE vTotal INT;
   SELECT COUNT(*)
   INTO vTotal
   FROM Incidencias
@@ -77,14 +85,14 @@ BEGIN
 END//
 DELIMITER ;
 
--- Para llamar a la funcion R.F.15
--- SELECT id, fNumIncidenciasReservada(id) AS totalIncidencias
---FROM Reservas;
+-- Llamada:
+-- SELECT id, fNumIncidenciasReserva(id) AS totalIncidencias
+-- FROM Reservas;
 
--- R.F.16 (Visitas/ revisiones de un animal)
 
+-- R.F.16 (Visitas/revisiones veterinarias de un animal)
 DELIMITER //
-CREATE OR REPLACE FUNCTION fVistasVeterinariasAnimal(pAnimalId INT)
+CREATE OR REPLACE FUNCTION fVisitasVeterinariasAnimal(pAnimalId INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
@@ -92,18 +100,18 @@ BEGIN
   SELECT COUNT(*)
   INTO vVisitas
   FROM RevisionesVeterinarias
-  WHERE animalId = pAnimalId
+  WHERE animalId = pAnimalId;
   RETURN vVisitas;
 END//
-DELIMITER;
+DELIMITER ;
 
--- Para llamar a la funcion de R.F.16 
--- SELECT id, nombre, fVisitasVeterinariasAnimal AS numVisitas
+-- Llamada:
+-- SELECT id, nombre, fVisitasVeterinariasAnimal(id) AS numVisitas
 -- FROM Animales;
 
 
--- R.F.17 (Número de mascotas de casa cliente)
-
+-- R.F.17 (Número de mascotas de cada cliente)
+-- Recibe el id de Clientes (Animales.clienteId apunta a Clientes)
 DELIMITER //
 CREATE OR REPLACE FUNCTION fNumMascotasCliente(pClienteId INT)
 RETURNS INT
@@ -115,5 +123,9 @@ BEGIN
   FROM Animales
   WHERE clienteId = pClienteId;
   RETURN vNum;
-END //
+END//
 DELIMITER ;
+
+-- Llamada:
+-- SELECT id, fNumMascotasCliente(id) AS numMascotas
+-- FROM Clientes;
