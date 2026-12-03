@@ -514,11 +514,11 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 #### ** Modelo conceptual de Adopción**
 
-<img src="modelos_conceptuales/MC2.jpeg" alt="Modelo conceptual 2" width="600">
+<img src="modelos_conceptuales/MC3.jpeg" alt="Modelo conceptual 2" width="600">
 
 #### ** Modelo conceptual de Hotel**
 
-<img src="modelos_conceptuales/MC3.jpeg" alt="Modelo conceptual 3" width="600">
+<img src="modelos_conceptuales/MC2.jpeg" alt="Modelo conceptual 3" width="600">
 
 #### ** Modelo conceptual de Sanidad**
 
@@ -676,3 +676,164 @@ Realización de la matriz de trazabilidad para los requisitos funcionales, negoc
 | **RF-16** | | | X | | | X | | | | | | | | | | | | | |
 | **RF-17** | X | | X | | | | | | | | | | | | | | | | |
 | **RF-18** | X | | X | | X | | | | | | | | | X | | | | | |
+
+## **7\. Modelo Relacional en 3FN**
+### 7.1. Relaciones Obtenidas al aplicar la transformación del modelo conceptual
+Notación: PK para la clave primaria, AK para las claves alternativas, FK para las claves ajenas. Las claves ajenas tienen el mismo nombre que la clave primaria a la que apuntan
+
+### Usuarios (jerarquía Usuario, {Completa, Conjunta})
+```
+Usuarios(usuarioId, dni, nombre, apellidos, email, telefono, fechaNacimiento)
+  PK(usuarioId)
+  AK(dni)
+  AK(email)
+
+Clientes(usuarioId)
+  PK(usuarioId)
+  FK(usuarioId)/Usuarios
+
+Empleados(usuarioId, rol)
+  PK(usuarioId)
+  FK(usuarioId)/Usuarios
+
+```
+### Venta
+```
+Ventas(ventaId, clienteId, empleadoId, fechaHora, total, metodoPago)
+ PK(ventaId)
+ FK(clienteId)/Clientes(usuarioId)
+ FK(empleadoId)/Empleados(usuarioId)
+
+LineasVentas(lineaVentaId,ventaId, productoId, cantidad, precio)
+ PK(lineaVentaId)
+ FK(ventaId)/Ventas
+ FK(productoId)/Productos
+
+Productos(productoId, categoriaProductoId,nombre, descripcion, precio, stock)
+ PK(productoId)
+ FK(categoriaProductoId)/CategoriasProductos
+
+CategoriasProductos(categoriaProductoId, nombre)
+ PK(categoriaProductoId)
+ AK(nombre)
+ 
+
+
+```
+### Adopcion
+```
+Animales(animalId, solicitudAdopcionId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(solicitudAdopcionId)/SolicitudesAdopcion
+
+SolicitudesAdopcion(solicitudAdopcionId, clienteId, animalId, empleadoId, fecha, estado, observaciones)
+  PK(solicitudAdopcionId)
+  FK(clienteId)/Clientes
+  FK(animalId)/Animales
+  FK(empleadoId)/Empleados
+
+Adopciones(adopcionId, solicitudAdopcionId, fechaAdopcion, numeroContrato)
+  PK(adopcionId)
+  FK(solicitudAdopcionId)/SolicitudesAdopcion
+  AK(solicitudAdopcionId, numeroContrato)
+
+SeguimientosAdopcion(seguimientoAdopcionId, adopcionId, empleadoId, diasDesdeAdopcion, fechaPrevista, fechaRealizacion, resultado, observaciones)
+  PK(seguimientoAdopcionId)
+  FK(adopcionId)/Adopciones
+  FK(empleadoId)/Empleados
+  AK(adopcionId, diasDesdeAdopcion)
+
+```
+### Hotel
+```
+Reservas( reservaId, usuarioId, animalId,numeroHabitacion, fechaEntrada, fechaSalida, estado, precioTotal, fechaCancelacion, importeCancelacion, numeroNoches)
+ PK(reservaId)
+ FK(numeroHabitacion)/Habitaciones
+ FK(usuarioId)/Clientes
+ FK(animalId)/Animales
+
+Habitaciones(numeroHabitacion,nombreTipoHabitacion)
+ PK(numeroHabitacion)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+
+TiposHabitaciones(nombreTipoHabitacion, tamañosPermitidos, tarifaPorNoche)
+ PK(nombreTipoHabitacion)
+
+TamañosPermitidosHabitacion(nombreTipoHabitacion, tamaño)
+ PK(nombreTipoHabitacion, tamaño)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+
+Especies(nombreEspecie)
+ PK(nombreEspecie)
+
+EspeciesTiposHabitaciones(especieTipoHabitacionId, nombreTipoHabitacion, nombreEspecie)
+ PK(especieTipoHabitacionId)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+ FK(nombreEspecie)/Especies
+
+TiposVacunas(nombreTipoVacuna)
+ PK(nombreTipoVacuna)
+
+EspeciesTiposVacunas(especieTipoVacunaId, nombreEspecie, nombreTipoVacuna)
+ PK(especieTipoVacunaId)
+ FK(nombreEspecie)/Especies
+ FK(nombreTipoVacuna)/TiposVacunas
+
+Animales(animalId, nombreEspecie, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(nombreEspecie)/Especies
+  FK(clienteId)/Clientes
+
+ServiciosContratados(servicioContratadoId, reservaId, fecha, precio)
+ PK(servicioContratadoId)
+ FK(reservaId)/Reservas
+
+Incidencias(incidenciaId, reservaId, usuarioId, fechaHora, tipo, descripcion)
+ PK(incidenciaId)
+ FK(reservaId)/Reservas
+ FK(usuarioId)/Empleados
+
+ 
+
+```
+### Sanidad
+```
+Especies(EspecieId, nombre)
+  PK(EspecieId)
+  AK(nombre)
+
+Vacunas(VacunaId, nombre)
+  PK(VacunaId)
+  AK(nombre)
+
+EspeciesVacunas(especieVacunaId, especieId,VacunaId)
+  PK(especieVacunaId)
+  FK(especieId)/Especies
+  FK(vacunaId)/Vacunas
+  AK(especieId, vacunaId)
+
+Animales(animalId, especieId, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(especieId)/Especies
+  FK(clienteId)/Clientes
+
+Vacunaciones(vacunacionId, animalId, vacunaId, empleadoId, fechaAdministracion, fechaCaducidad)
+  PK(vacunacionId)
+  FK(animalId)/Animales
+  FK(vacunaId)/Vacunas
+  FK(empleadoId)/Empleados
+  AK(animalId, vacunaId, fechaAdministracion)
+
+RevisionesVeterinarias(revisionVeterinariaId, animalId, empleadoId, fecha, resultado, observaciones)
+  PK(revisionVeterinariaId)
+  FK(animalId)/Animales
+  FK(empleadoId)/Empleados
+```
+### 7.2. Justificación de la estrategia de transformación de jerarquías
+
+La estrategia elegida es una relación para cada clase de la jerarquía. Se crea una relación Usuarios con los atributos comunes y una relación para cada subclase (Clientes y Empleados). La generalización es {Completa, Disjunta}: 
+
+-Completa: todo usuario es cliente o empleado, porque Usuario es abstracta.
+-Disjunta: un usuario no puede ser a la vez cliente y empleado.
+
+Esta estrategia es la que mejor respeta la estructura del modelo conceptual sin generar problemas de datos. Al guardar los atributos comunes (dni, nombre, apellidos, email, telefono y fechaNacimiento) una sola vez en Usuarios, no hay información repetida y la unicidad de dni y email se garantiza para todo el sistema, sea el usuario cliente o empleado. Además, como las asociaciones del Modelo Conceptual apuntan siempre a Cliente (compras, reservas, solicitudes de adopción, propiedad de animales) o a Empleado (ventas, vacunaciones, revisiones, incidencias, gestión de adopciones), disponer de una relación propia para cada subclase permite que sea la propia clave ajena la que asegure que clienteId referencia a un cliente y empleadoId a un empleado, sin necesidad de triggers. También evita valores nulos: rol solo existe en Empleados, donde es obligatorio, y fechaNacimiento es obligatoria en Usuarios (RI.01). Por último, esta estrategia mantiene una correspondencia directa entre cada clase del modelo conceptual y su relación, lo que facilita añadir nuevas subclases en el futuro sin modificar las existentes
