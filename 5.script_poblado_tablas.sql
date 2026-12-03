@@ -1,13 +1,11 @@
--- 1. USUARIOS, EMPLEADOS Y CLIENTES
-
-INSERT INTO Usuarios (nombre, apellidos, dni, telefono, email) VALUES
-('Cayetano', 'Martínez Ruiz', '12345678A', '600111222', 'cayetano.martinez@refugio.es'),
-('Carlos', 'Gómez Rodríguez', '23456789B', '600222333', 'carlos.gomez@refugio.es'),
-('Elena', 'Sánchez López', '34567890C', '600333444', 'elena.sanchez@refugio.es'),
-('Javier', 'López Díaz', '45678901D', '600444555', 'javier.torres@correo.es'),
-('Sofía', 'Navarro Gil', '56789012E', '600555666', 'sofia.navarro@correo.es'),
-('Begoña', 'Domínguez Requena', '37829385M', '699633554', 'mdolores.mm@correo.es'),
-('Dolores', 'Romero Castro', '67890123F', '600666777', 'lola.romero@correo.es');
+INSERT INTO Usuarios (nombre, apellidos, dni, fechaNacimiento, telefono, email) VALUES
+('Cayetano', 'Martínez Ruiz', '12345678A', '2026-12-03', '600111222', 'cayetano.martinez@refugio.es'),
+('Carlos', 'Gómez Rodríguez', '23456789B', '2007-11-08', '600222333', 'carlos.gomez@refugio.es'),
+('Elena', 'Sánchez López', '34567890C', '2008-10-20', '600333444', 'elena.sanchez@refugio.es'),
+('Javier', 'López Díaz', '45678901D', '2006-05-15', '600444555', 'javier.torres@correo.es'),
+('Sofía', 'Navarro Gil', '56789012E','2012-01-31', '600555666', 'sofia.navarro@correo.es'),
+('Begoña', 'Domínguez Requena', '37829385M','2001-03-30', '699633554', 'mdolores.mm@correo.es'),
+('Dolores', 'Romero Castro', '67890123F', '2005-04-26', '600666777', 'lola.romero@correo.es');
 
 -- Empleados (usuarios 1 a 3)
 INSERT INTO Empleados (usuarioId, rol) VALUES
@@ -85,17 +83,27 @@ INSERT INTO Animales (
 INSERT INTO SolicitudAdopcion (fecha, estado, animalId, usuarioId) VALUES
 ('2025-03-01', 'aprobada', 3, 4),
 ('2026-09-15', 'pendiente', 1, 5),
+('2026-10-12', 'aprobada', 4, 1),
+('2026-12-09', 'aprobada', 2, 2),
 ('2026-09-20', 'rechazada', 2, 6);
 
 INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId) VALUES
-('2025-03-10', 'ADP-2025-001', 1);
+('2025-03-10', 'ADP-2025-001', 1),
+('2026-10-12', 'ADP-2026-012', 2),
+('2026-12-09', 'ADP-2026-009', 3);
 
 INSERT INTO SeguimientoAdopcion (
     diasDesdeAdopcion, fechaPrevista, fechaRealizacion,
     resultado, observaciones, adopcionId, empleadoId
 ) VALUES
 (30, '2025-04-09', '2025-04-09', 'Favorable', 'Adaptación excelente al hogar y al paseo.', 1, 3),
-(90, '2025-06-08', NULL, 'Pendiente', 'Programada visita telefónica de control.', 1, 1);
+(90, '2025-06-08', NULL, 'Pendiente', 'Programada visita telefónica de control.', 1, 1),
+
+(30, '2026-11-12', '2026-10-12', 'Favorable', 'Cistitis crónica por estrés, revisar.', 2, 3),
+(90, '2027-01-11', NULL, 'Pendiente', 'Programada visita para ver el estado del animal.', 2, 1),
+
+(30, '2027-01-08', '2026-12-09', 'Favorable', 'Adaptación regular, tiene ansiedad.', 3, 3),
+(90, '2027-04-07', NULL, 'Pendiente', 'Programada visita telefónica de control.', 3, 1);
 
 
 -- 4. SANIDAD
@@ -181,4 +189,5 @@ INSERT INTO ServiciosContratados (concepto, fecha, precio, reservaId) VALUES
 INSERT INTO Incidencias (
     fechaHora, tipoIncidencia, descripcion, reservaId, empleadoId
 ) VALUES
-('2026-11-26 09:15:00', 'otro', 'Comió algo menos de heno por la mañana; recuperado por la tarde.', 1, 3);
+('2026-11-26 09:15:00', 'otro', 'Comió algo menos de heno por la mañana; recuperado por la tarde.', 1, 3),
+('2027-03-31 12:46:00', 'pelea', 'Se ha comido la oreja de otro perrito', 2, 2);
