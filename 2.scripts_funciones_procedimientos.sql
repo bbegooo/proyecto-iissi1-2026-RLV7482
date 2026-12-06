@@ -129,3 +129,12 @@ DELIMITER ;
 -- Llamada:
 -- SELECT id, fNumMascotasCliente(id) AS numMascotas
 -- FROM Clientes;
+
+
+-- =====================================================
+-- PROCEDIMIENTOS - My Little Pets Shop (MariaDB)
+-- =====================================================
+
+-- R.N.05 (Teniendo también en cuenta R.I.06)
+-- Registrar una venta completa y descontar stock
+
