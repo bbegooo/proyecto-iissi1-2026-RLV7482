@@ -48,7 +48,7 @@ END$$
 --
 -- [R.N.01-B] Formalizar la adopción de Toby (animal 1, solicitud 2).
 -- ESPERADO: Toby pasa a 'adoptado' y ya no sale entre los animales del refugio
--- (sustituye el último SELECT por tu consulta de R.F.06).
+
 -- START TRANSACTION;
 -- INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId) VALUES ('2026-12-06', 'ADP-TEST', 2);
 -- SELECT id, nombre, estadoAnimal FROM Animales WHERE id = 1;
@@ -563,10 +563,10 @@ END$$
 -- START TRANSACTION;
 -- INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId) VALUES ('2027-03-01', 'ADP-2027-001', 2);
 -- SELECT diasDesdeAdopcion, fechaPrevista
--- FROM SeguimientoAdopcion
+-- FROM 
 -- WHERE adopcionId = (SELECT id FROM Adopcion WHERE numero = 'ADP-2027-001');
 -- SELECT COUNT(*) AS total_seguimientos
--- FROM SeguimientoAdopcion
+-- FROM 
 -- WHERE adopcionId = (SELECT id FROM Adopcion WHERE numero = 'ADP-2027-001');
 -- ROLLBACK;
 
