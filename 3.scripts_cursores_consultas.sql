@@ -16,12 +16,12 @@ ORDER BY totalUnidadesVendidas ASC, p.nombre ASC;
 
 -- Consulta 3 R.F.04: Historial de compras y gasto por cliente (filtrando por gasto acumulado mayor a 30€)
 SELECT u.id, u.nombre, u.apellidos,
-  COUNT(v.id) AS numVentas
-  SUM(v.total) AS gastoTotal
+  COUNT(v.id) AS numVentas,
+  SUM(v.total) AS gastoTotal,
   AVG(v.total) AS ticketMedio
 FROM Usuarios u
 JOIN Clientes c ON c.usuarioId = u.id
-JOIN Ventas ON v.usuarioId = u.id
+JOIN Ventas v ON v.usuarioId = u.id
 GROUP BY u.id, u.nombre, u.apellidos
 HAVING SUM(v.total) >= 30.00
 ORDER BY gastoTotal DESC;
@@ -29,7 +29,7 @@ ORDER BY gastoTotal DESC;
 -- Consulta 4 R.F.05: Facturacion en un periodo con un máximo y un mínimo
 SELECT COUNT(*) AS numventas,
   SUM(total) AS facturacionTotal,
-  MAX(total) AS ventaMaxima
+  MAX(total) AS ventaMaxima,
   MIN(total) AS ventaMinima
 FROM Ventas
 WHERE fechaHora BETWEEN '2026-10-01 00:00:00' AND '2026-10-31 23:59:59';
@@ -51,15 +51,15 @@ FROM Vacunaciones VC
 JOIN Vacunas V ON VC.vacunaId = V.id
 JOIN Empleados E ON VC.empleadoId = E.id
 JOIN Usuarios U ON E.usuarioId = U.id
-WHERE VC.animalId = 1    --ejemplo
-UNION
+WHERE VC.animalId = 1
+UNION ALL
 SELECT 'Revisión' AS tipo, R.resultadoRevision AS detalle, R.fecha AS fecha,
        NULL AS fechaCaducidad, R.observaciones,
        U.nombre AS veterinario, U.apellidos
 FROM RevisionesVeterinarias R
 JOIN Empleados E ON R.empleadoId = E.id
 JOIN Usuarios U ON E.usuarioId = U.id
-WHERE R.animalId = 1    --ejemplo
+WHERE R.animalId = 1
 ORDER BY fecha DESC;
 
 --Consulta 7: R.F.08. Cliente que ha realizado más adopciones:
