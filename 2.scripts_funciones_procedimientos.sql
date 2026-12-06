@@ -140,7 +140,7 @@ DELIMITER ;
 -- Crea la venta, su línea , descuenta el stock y fija el total.
 
 DELIMITER //
-cretae OR REPLACE PROCEDURE pRegistrarVenta(
+CREATE OR REPLACE PROCEDURE pRegistrarVenta(
 	IN pUsuarioId INT,
 	IN pMetodoPago VARCHAR(20), -- 'efectivo' o 'tarjeta'
 	IN pProductoId INT,
