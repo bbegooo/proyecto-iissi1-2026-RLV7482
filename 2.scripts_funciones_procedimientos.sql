@@ -140,12 +140,12 @@ DELIMITER ;
 -- Crea la venta, su línea , descuenta el stock y fija el total.
 
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pRegistrarVenta(
+CREATE PROCEDURE pRegistrarVenta(
 	IN pUsuarioId INT,
 	IN pMetodoPago VARCHAR(20), -- 'efectivo' o 'tarjeta'
 	IN pProductoId INT,
 	IN pCantidad INT,
-	OUT pVentaId INT,
+	OUT pVentaId INT
 )
 BEGIN 
 	DECLARE vPrecio DECIMAL(10,2);
@@ -167,8 +167,8 @@ BEGIN
 	
 	SELECT precio, stock
 	INTO vPrecio, vStock
-	FROM productos
-	WHERE id= pProductoId
+	FROM Productos
+	WHERE id = pProductoId
 	FOR UPDATE;
 	
 	IF vPrecio IS NULL THEN
@@ -182,21 +182,21 @@ BEGIN
 	END IF;
 	
 	INSERT INTO Ventas (fechaHora, total, metodoPago, usuarioId)
-	VALUES (NOW(); vPrecio * pCantida, pMetodoPago, pUsuarioId);
+	VALUES (NOW(), vPrecio * pCantidad, pMetodoPago, pUsuarioId);
 	
 	SET pVentaId = LAST_INSERT_ID();
 	
 	INSERT INTO LineaVenta (cantidad, precio, ventaId, productoId)
-	VALUES (pCantidad, pPrecio, pVentaId, pProductoId);
+	VALUES (pCantidad, vPrecio, pVentaId, pProductoId);
 	
 	UPDATE Productos
-	SET stock = stock -pCantidad
+	SET stock = stock - pCantidad
 	WHERE id = pProductoId;
 	
 	COMMIT;
 END//
-DELIMITER ;
 
+DELIMITER ;
 -- Prueba de que Procedimiento 1 funciona:
 -- SET @ventaId = 0;
 -- CALL pRegistrarVenta(4, 'tarjeta', 2, 3, @ventaId);
@@ -261,7 +261,7 @@ DELIMITER ;
 
 -- Procedimiento 3: Formalizar una adopcion (RN.01 y RN.09)
 DELIMITER //
-CREATE OR REPLACE PROCEDURE pFormalizarAdopcion(
+CREATE PROCEDURE pFormalizarAdopcion(
   IN  pSolicitudId INT,
   OUT pAdopcionId  INT
 )
@@ -273,20 +273,11 @@ BEGIN
   DECLARE vEstadoAnimal VARCHAR(20);
   DECLARE vFecha        DATE;
 
-  DECLARE EXIT HANDLER FOR SQLEXCEPTION
-  BEGIN
-    ROLLBACK;
-    SIGNAL SQLSTATE '45000'
-      SET MESSAGE_TEXT = 'Error al formalizar la adopcion';
-  END;
-
-  START TRANSACTION;
-
+  -- 1. Validaciones previas (devuelven el mensaje exacto si fallan)
   SELECT estado, animalId, usuarioId
   INTO vEstado, vAnimalId, vUsuarioId
   FROM SolicitudAdopcion
-  WHERE id = pSolicitudId
-  FOR UPDATE;
+  WHERE id = pSolicitudId;
 
   IF vEstado IS NULL THEN
     SIGNAL SQLSTATE '45000'
@@ -298,11 +289,10 @@ BEGIN
       SET MESSAGE_TEXT = 'Solo se pueden formalizar solicitudes aprobadas';
   END IF;
 
-  SET vClienteId = (
-    SELECT id
-    FROM Clientes
-    WHERE usuarioId = vUsuarioId
-  );
+  SELECT id
+  INTO vClienteId
+  FROM Clientes
+  WHERE usuarioId = vUsuarioId;
 
   IF vClienteId IS NULL THEN
     SIGNAL SQLSTATE '45000'
@@ -312,45 +302,62 @@ BEGIN
   SELECT estadoAnimal
   INTO vEstadoAnimal
   FROM Animales
-  WHERE id = vAnimalId
-  FOR UPDATE;
+  WHERE id = vAnimalId;
+
+  IF vEstadoAnimal IS NULL THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'El animal no existe';
+  END IF;
 
   IF vEstadoAnimal <> 'en_refugio' THEN
     SIGNAL SQLSTATE '45000'
       SET MESSAGE_TEXT = 'El animal ya ha sido adoptado';
   END IF;
 
-  SET vFecha = CURDATE();
+  -- 2. Escritura atómica en transacción
+  BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+      ROLLBACK;
+      SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Error al formalizar la adopcion';
+    END;
 
-  INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId)
-  VALUES (
-    vFecha,
-    CONCAT('ADP-', YEAR(vFecha), '-', LPAD(pSolicitudId, 3, '0')),
-    pSolicitudId
-  );
+    START TRANSACTION;
 
-  SET pAdopcionId = LAST_INSERT_ID();
+    SET vFecha = CURDATE();
 
-  UPDATE Animales
-  SET estadoAnimal = 'adoptado',
-      clienteId    = vClienteId
-  WHERE id = vAnimalId;
+    INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId)
+    VALUES (
+      vFecha,
+      CONCAT('ADP-', YEAR(vFecha), '-', LPAD(pSolicitudId, 3, '0')),
+      pSolicitudId
+    );
 
-  -- Seguimientos a los 30 y 90 dias (RN.09)
-  INSERT INTO SeguimientoAdopcion (diasDesdeAdopcion, fechaPrevista, resultado, adopcionId)
-  VALUES
-    (30, DATE_ADD(vFecha, INTERVAL 30 DAY), 'Pendiente', pAdopcionId),
-    (90, DATE_ADD(vFecha, INTERVAL 90 DAY), 'Pendiente', pAdopcionId);
+    SET pAdopcionId = LAST_INSERT_ID();
 
-  -- Rechazar otras solicitudes pendientes del mismo animal
-  UPDATE SolicitudAdopcion
-  SET estado = 'rechazada'
-  WHERE animalId = vAnimalId
-    AND id <> pSolicitudId
-    AND estado = 'pendiente';
+    UPDATE Animales
+    SET estadoAnimal = 'adoptado',
+        clienteId    = vClienteId
+    WHERE id = vAnimalId;
 
-  COMMIT;
+    -- Seguimientos a los 30 y 90 dias (RN.09)
+    INSERT INTO SeguimientoAdopcion (diasDesdeAdopcion, fechaPrevista, resultado, adopcionId)
+    VALUES
+      (30, DATE_ADD(vFecha, INTERVAL 30 DAY), 'Pendiente', pAdopcionId),
+      (90, DATE_ADD(vFecha, INTERVAL 90 DAY), 'Pendiente', pAdopcionId);
+
+    -- Rechazar otras solicitudes pendientes del mismo animal
+    UPDATE SolicitudAdopcion
+    SET estado = 'rechazada'
+    WHERE animalId = vAnimalId
+      AND id <> pSolicitudId
+      AND estado = 'pendiente';
+
+    COMMIT;
+  END;
 END//
+
 DELIMITER ;
 
 -- Prueba de que Procedimiento 3 funciona:
