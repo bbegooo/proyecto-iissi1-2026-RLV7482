@@ -5,7 +5,6 @@ CREATE TABLE Usuarios (
     nombre VARCHAR(255) NOT NULL,
     apellidos VARCHAR(255) NOT NULL,
     dni VARCHAR(255) UNIQUE NOT NULL,
-	fechaNacimiento DATE NOT NULL,
 	telefono VARCHAR(255) UNIQUE NOT NULL,
 	email VARCHAR(255) UNIQUE NOT NULL  
 );
@@ -21,7 +20,7 @@ CREATE TABLE Empleados (
 
 CREATE TABLE Clientes (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    fechaNacimiento DATE NOT NULL, -- Cambio con nuevo MC
+    fechaNacimiento DATE NOT NULL, 
     usuarioId INT NOT NULL,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
         ON DELETE CASCADE
