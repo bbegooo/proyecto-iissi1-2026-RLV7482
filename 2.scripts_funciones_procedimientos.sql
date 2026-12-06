@@ -113,7 +113,7 @@ DELIMITER ;
 -- R.F.17 (Número de mascotas de cada cliente)
 -- Recibe el id de Clientes (Animales.clienteId apunta a Clientes)
 DELIMITER //
-CREATE OR REPLACE FUNCTION fNumMascotasCliente(pClienteId INT)
+CREATE FUNCTION fNumMascotasCliente(pClienteId INT)
 RETURNS INT
 READS SQL DATA
 BEGIN
@@ -124,6 +124,7 @@ BEGIN
   WHERE clienteId = pClienteId;
   RETURN vNum;
 END//
+
 DELIMITER ;
 
 -- Llamada:
