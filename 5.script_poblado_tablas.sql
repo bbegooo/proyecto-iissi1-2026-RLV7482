@@ -1,13 +1,13 @@
 -- 1. USUARIOS, EMPLEADOS Y CLIENTES
 
-INSERT INTO Usuarios (nombre, apellidos, dni, telefono, email) VALUES
-('Cayetano', 'Martínez Ruiz', '12345678A', '600111222', 'cayetano.martinez@refugio.es'),
-('Carlos', 'Gómez Rodríguez', '23456789B', '600222333', 'carlos.gomez@refugio.es'),
-('Elena', 'Sánchez López', '34567890C', '600333444', 'elena.sanchez@refugio.es'),
-('Javier', 'López Díaz', '45678901D', '600444555', 'javier.torres@correo.es'),
-('Sofía', 'Navarro Gil', '56789012E', '600555666', 'sofia.navarro@correo.es'),
-('Begoña', 'Domínguez Requena', '37829385M', '699633554', 'mdolores.mm@correo.es'),
-('Dolores', 'Romero Castro', '67890123F', '600666777', 'lola.romero@correo.es');
+INSERT INTO Usuarios (nombre, apellidos, dni, fechaNacimiento, telefono, email) VALUES
+('Cayetano', 'Martínez Ruiz', '12345678A', '1980-01-15', '600111222', 'cayetano.martinez@refugio.es'),
+('Carlos', 'Gómez Rodríguez', '23456789B', '1988-06-22', '600222333', 'carlos.gomez@refugio.es'),
+('Elena', 'Sánchez López', '34567890C', '1992-09-10', '600333444', 'elena.sanchez@refugio.es'),
+('Javier', 'López Díaz', '45678901D', '1990-05-14', '600444555', 'javier.torres@correo.es'),
+('Sofía', 'Navarro Gil', '56789012E', '1985-11-23', '600555666', 'sofia.navarro@correo.es'),
+('Begoña', 'Domínguez Requena', '37829385M', '2007-11-03', '699633554', 'mdolores.mm@correo.es'),
+('Dolores', 'Romero Castro', '67890123F', '1998-03-08', '600666777', 'lola.romero@correo.es');
 
 -- Empleados (usuarios 1 a 3)
 INSERT INTO Empleados (usuarioId, rol) VALUES
