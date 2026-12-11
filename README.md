@@ -842,9 +842,9 @@ Esta estrategia es la que mejor respeta la estructura del modelo conceptual sin 
 
 Esta matriz relaciona cada regla de negocio del modelo conceptual con los elementos del modelo tecnológico (MariaDB) que garantizan su cumplimiento. Se distinguen las restricciones definidas en la creación de tablas (1.scripts_tablas_restricciones.sql), y los triggers (4.scripts_triggers.sql), necesarios cuando la regla implica consultar otras filas u otras tablas, algo que un CHECK no permite. (Se ha optado por una fila por regla en lugar de una cuadrícula de X porque al corresponder cada trigger a una única regla, la cuadrícula resultaba muy extensa y poco legible).
 
-| Regla de negocio (MC) | Triggers | Restricciones |
+| Regla de negocio  | Triggers | Restricciones |
 |---|---|---|
-| **R.N.01** Una adopción por animal | `trg_rn01_adopcion_unica_bi` (BEFORE INSERT Adopcion)<br>`trg_rn01_animal_adoptado_ai` (AFTER INSERT Adopcion) | `UNIQUE (solicitudId)` en Adopcion<br>`ENUM estadoAnimal ('en_refugio', 'adoptado', 'de_cliente')` en Animales |
+| **R.N.01** Una adopción por animal | trg_rn01_adopcion_unica_bi (BEFORE INSERT Adopcion)<br>trg_rn01_animal_adoptado_ai (AFTER INSERT Adopcion) | UNIQUE (solicitudId) en Adopcion<br>ENUM estadoAnimal (en_refugio, adoptado, de_cliente) en Animales |
 | **R.N.02** Vacunas obligatorias para el hotel | `trg_rn02_vacunas_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn02_vacunas_reserva_bu` (BEFORE UPDATE Reservas) | Tabla `VacunaObligatoriaEspecie` (PK compuesta + FKs)<br>`CHECK (fechaCaducidad >= fechaAdministracion)` en Vacunaciones |
 | **R.N.03** Sin solapamiento de reservas | `trg_rn03_solapamiento_bi` (BEFORE INSERT Reservas)<br>`trg_rn03_solapamiento_bu` (BEFORE UPDATE Reservas) | `CHECK (fechaSalida > fechaEntrada)` en Reservas<br>`ENUM estadoReserva` (incluye `'cancelada'`) |
 | **R.N.04** Adoptante mayor de edad | `trg_rn04_adoptante_mayor_bi` (BEFORE INSERT SolicitudAdopcion) | `fechaNacimiento DATE NOT NULL` |
