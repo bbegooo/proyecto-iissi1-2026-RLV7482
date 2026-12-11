@@ -510,7 +510,7 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 #### ** Modelo conceptual de Venta**
 
-<img src="modelos_conceptuales/MC1.jpeg" alt="Modelo conceptual 1" width="600">
+<img src="modelos_conceptuales/MC1-ISSI-VENTA.drawio.png" alt="Modelo conceptual 1" width="600">
 
 #### ** Modelo conceptual de Adopción**
 
