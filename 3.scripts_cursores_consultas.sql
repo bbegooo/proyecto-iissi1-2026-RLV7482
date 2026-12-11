@@ -1,4 +1,4 @@
--- Codigo de consultas (RF - 10 consultas)
+-- Codigo de consultas
 
 -- Consulta 1- R.F.01/ R.F.02: Catálogo y detalle por categoría:
 SELECT p.id, p.nombre, p.descripcion, p.precio, p.stock, c.nombre AS categoria
