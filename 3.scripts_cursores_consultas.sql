@@ -16,12 +16,12 @@ ORDER BY totalUnidadesVendidas ASC, p.nombre ASC;
 
 -- Consulta 3 R.F.04: Historial de compras y gasto por cliente (filtrando por gasto acumulado mayor a 30€)
 SELECT u.id, u.nombre, u.apellidos,
-  COUNT(v.id) AS numVentas
-  SUM(v.total) AS gastoTotal
+  COUNT(v.id) AS numVentas,
+  SUM(v.total) AS gastoTotal,
   AVG(v.total) AS ticketMedio
 FROM Usuarios u
 JOIN Clientes c ON c.usuarioId = u.id
-JOIN Ventas ON v.usuarioId = u.id
+JOIN Ventas v ON v.usuarioId = u.id
 GROUP BY u.id, u.nombre, u.apellidos
 HAVING SUM(v.total) >= 30.00
 ORDER BY gastoTotal DESC;
