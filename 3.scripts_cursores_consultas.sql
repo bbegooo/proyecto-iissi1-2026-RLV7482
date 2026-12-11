@@ -9,7 +9,7 @@ ORDER BY p.precio ASC;
 
 -- Consulta 2- R.F.03: Productos con menos unidades vendidas
 SELECT p.id, p.nombre, COALESCE(SUM(lv.cantidad), 0) AS totalUnidadesVendidas
-FROM Productosp
+FROM Productos p
 LEFT JOIN LineaVenta lv ON lv.productoId = p.id
 GROUP BY p.id, p.nombre
 ORDER BY totalUnidadesVendidas ASC, p.nombre ASC;
