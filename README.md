@@ -552,19 +552,19 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 #### ** E07 · Límite de solicitudes pendientes**
 > * **Situación:**   David tiene dos solicitudes pendientes (por Tom y por Lola) e intenta presentar una tercera por Max.
-<img src="diagramas_objetos/DO-E7.jpg" alt="E07" width="600">
+<img src="diagramas_objetos/EO7-R.N.07-DIAGRAMA-OBJETOS.drawio.png" alt="E07" width="600">
 
 #### ** E08 · Cancelación de reservas**
 > * **Situación:**   Hoy, a las 00:00, se intenta cancelar tres reservas con la tarifa aplicada de 20 € por noche. La r1 entra el 25/10 (faltan 72 horas). La r2 entra el 23/10 (faltan 24 horas). La r3 ya está en curso.
-<img src="diagramas_objetos/DO-E8.jpg" alt="E08" width="400">
+<img src="diagramas_objetos/EO8-R.N.08-DIAGRAMA-OBJETOS.drawio.png" alt="E08" width="400">
 
 #### ** E09 · Seguimientos de adopción**
 > * **Situación:**   Bimba fue adoptada por Ana el 01/03/2026. Al formalizar la adopción el sistema programa los seguimientos a 30 y 90 días.
-<img src="diagramas_objetos/DO-E09.jpg" alt="E09" width="600">
+<img src="diagramas_objetos/EO9-R.N.09-DIAGRAMA-OBJETOS.drawio.png" alt="E09" width="600">
 
 #### ** E10 · Precio total de la reserva**
 > * **Situación:**    La reserva r1 va del 01/12 al 05/12/2026 (4 noches) a 20 € por noche. Durante la estancia se contrató un baño de 13 €.
-<img src="diagramas_objetos/DO-E10.jpg" alt="E10" width="600">
+<img src="diagramas_objetos/E10-R.N.10-DIAGRAMA-OBJETOS.drawio.png" alt="E10" width="600">
 
 ## 
 
