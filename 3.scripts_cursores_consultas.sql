@@ -29,7 +29,7 @@ ORDER BY gastoTotal DESC;
 -- Consulta 4 R.F.05: Factutacion en un periodo con un máximo y un mínimo
 SELECT COUNT(*) AS numventas,
   SUM(total) AS facturacionTotal,
-  MAX(total) AS ventaMaxima
+  MAX(total) AS ventaMaxima,
   MIN(total) AS ventaMinima
 FROM Ventas
 WHERE fechaHora BETWEEN '2026-10-01 00:00:00' AND '2026-10-31 23:59:59';
