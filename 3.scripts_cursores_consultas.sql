@@ -91,8 +91,8 @@ LIMIT 1;
 SELECT H.id AS habitacionId, H.numero, T.nombre AS tipoHabitacion, T.tarifaPorNoche
 FROM Habitaciones H
 JOIN TipoHabitacion T ON H.tipoHabitacionId = T.id
-JOIN TipoHabitacionEspecie TE ON TE.tipoHabitacionId = T.id -- filtra por especie
-JOIN TipoHabitacionTamano TT ON TT.tipoHabitacionId = T.id --filtra por tamaño
+JOIN TipoHabitacionEspecie TE ON TE.tipoHabitacionId = T.id /* filtra por especie */
+JOIN TipoHabitacionTamano TT ON TT.tipoHabitacionId = T.id /* filtra por tamano */
 JOIN Animales A ON A.especieId = TE.especieId AND A.tamano = TT.tamano
 WHERE A.id = 1
 AND NOT EXISTS (
