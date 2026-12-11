@@ -510,41 +510,41 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 #### ** Modelo conceptual de Venta**
 
-<img src="modelos_conceptuales/MC1-ISSI-VENTA-ACTUALIZADO.png" alt="Modelo conceptual 1" width="600">
+<img src="modelos_conceptuales/MC1.jpeg" alt="Modelo conceptual 1" width="600">
 
 #### ** Modelo conceptual de Adopción**
 
-<img src="modelos_conceptuales/MC2-ISSI-ADOPCION-ACTUALIZADO.png" alt="Modelo conceptual 2" width="600">
+<img src="modelos_conceptuales/MC3.jpeg" alt="Modelo conceptual 2" width="600">
 
 #### ** Modelo conceptual de Hotel**
 
-<img src="modelos_conceptuales/MC3-ISSI-HOTEL-ACTUALIZADO.png" alt="Modelo conceptual 3" width="600">
+<img src="modelos_conceptuales/MC2.jpeg" alt="Modelo conceptual 3" width="600">
 
 #### ** Modelo conceptual de Sanidad**
 
-<img src="modelos_conceptuales/MC4-ISSI-SANIDAD-ACTUALIZADO.png" alt="Modelo conceptual 1" width="600">
+<img src="modelos_conceptuales/MC4.jpeg" alt="Modelo conceptual 1" width="600">
 
 ### 5.2. Escenarios de prueba
 
 #### ** E01 · Una adopción por animal**
 > * **Situación:**  Luna es una gata ya adoptada por Ana (solicitud s1 formalizada). Luis tenía aprobada, desde antes, la solicitud s2 por la misma gata. Se intenta formalizar s2 y se crea una segunda adopción (a2) del mismo animal.
-<img src="diagramas_objetos/EO1-R.N.01-DIAGRAMA-OBJETOS.png" alt="E01" width="600">
+<img src="diagramas_objetos/EO1.drawio.png" alt="E01" width="600">
 
 #### ** E02 · Vacunas obligatorias para el hotel**
 > * **Situación:**  Rocky es un perro. Para los perros son obligatorias la vacuna de la rabia y la de la hepatitis . La de la rabia caduca el 10/12/2026 y la de la hepatitis el 01/06/2027. Se intenta reservar del 05/12/2026 al 15/12/2026.
-<img src="diagramas_objetos/O2 --_ R.N.02-DIAGRAMA-OBJETOS.drawio.png" alt="E02" width="600">
+<img src="diagramas_objetos/EO2.drawio.png" alt="E02" width="600">
 
 #### ** E03 · Sin solapamiento de reservas**
 > * **Situación:**   Luna (Mascota de Ana) tiene la habitación 101 confirmada del 10/11 al 15/11/2026. Se intenta reservar la misma habitación para Coco (Mascota de Luis) del 13/11 al 17/11.
-<img src="diagramas_objetos/E03-R.N.03-DIAGRAMA-OBJETOS-ACTUALIZADO.png" alt="E03" width="600">
+<img src="diagramas_objetos/EO3.drawio.png" alt="E03" width="600">
 
 #### ** E04 · Adoptante mayor de edad**
 > * **Situación:**   Marta nació el 23/10/2009, así que tiene 17 años. Pablo nació el 22/10/2008 y cumple 18 años hoy. Ambos presentan una solicitud por Pipo, un perro del refugio.
-<img src="diagramas_objetos/DO-E4.jpg" alt="E04" width="400">
+<img src="diagramas_objetos/EO4.drawio.png" alt="E04" width="400">
  
 #### ** E05 · Stock no negativo**
 > * **Situación:**   El producto «Arena para gatos» tiene un stock de 5 unidades. Se intenta registrar una venta con una línea de 6 unidades.
-<img src="diagramas_objetos/DO-E5.jpg" alt="E05" width="600">
+<img src="diagramas_objetos/EO5.drawio.png" alt="E05" width="600">
 
 #### ** E06 · Habitación adecuada a la mascota**
 > * **Situación:**   Simba es un gato mediano y Rocky un perro grande. La habitación 201 es de tipo felino (gatos pequeños y medianos) y la 202 es para perros pequeños. Se intenta reservar la 201 para Rocky (r1) y la 202 para Rocky (r2).
@@ -676,3 +676,183 @@ Realización de la matriz de trazabilidad para los requisitos funcionales, negoc
 | **RF-16** | | | X | | | X | | | | | | | | | | | | | |
 | **RF-17** | X | | X | | | | | | | | | | | | | | | | |
 | **RF-18** | X | | X | | X | | | | | | | | | X | | | | | |
+
+## **7\. Modelo Relacional en 3FN**
+### 7.1. Relaciones Obtenidas al aplicar la transformación del modelo conceptual
+Notación: PK para la clave primaria, AK para las claves alternativas, FK para las claves ajenas. Las claves ajenas tienen el mismo nombre que la clave primaria a la que apuntan
+
+### Usuarios (jerarquía Usuario, {Completa, Conjunta})
+```
+Usuarios(usuarioId, dni, nombre, apellidos, email, telefono, fechaNacimiento)
+  PK(usuarioId)
+  AK(dni)
+  AK(email)
+
+Clientes(usuarioId)
+  PK(usuarioId)
+  FK(usuarioId)/Usuarios
+
+Empleados(usuarioId, rol)
+  PK(usuarioId)
+  FK(usuarioId)/Usuarios
+
+```
+### Venta
+```
+Ventas(ventaId, clienteId, empleadoId, fechaHora, total, metodoPago)
+ PK(ventaId)
+ FK(clienteId)/Clientes(usuarioId)
+ FK(empleadoId)/Empleados(usuarioId)
+
+LineasVentas(lineaVentaId,ventaId, productoId, cantidad, precio)
+ PK(lineaVentaId)
+ FK(ventaId)/Ventas
+ FK(productoId)/Productos
+
+Productos(productoId, categoriaProductoId,nombre, descripcion, precio, stock)
+ PK(productoId)
+ FK(categoriaProductoId)/CategoriasProductos
+
+CategoriasProductos(categoriaProductoId, nombre)
+ PK(categoriaProductoId)
+ AK(nombre)
+ 
+
+
+```
+### Adopcion
+```
+Animales(animalId, solicitudAdopcionId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(solicitudAdopcionId)/SolicitudesAdopcion
+
+SolicitudesAdopcion(solicitudAdopcionId, clienteId, animalId, empleadoId, fecha, estado, observaciones)
+  PK(solicitudAdopcionId)
+  FK(clienteId)/Clientes
+  FK(animalId)/Animales
+  FK(empleadoId)/Empleados
+
+Adopciones(adopcionId, solicitudAdopcionId, fechaAdopcion, numeroContrato)
+  PK(adopcionId)
+  FK(solicitudAdopcionId)/SolicitudesAdopcion
+  AK(solicitudAdopcionId, numeroContrato)
+
+SeguimientosAdopcion(seguimientoAdopcionId, adopcionId, empleadoId, diasDesdeAdopcion, fechaPrevista, fechaRealizacion, resultado, observaciones)
+  PK(seguimientoAdopcionId)
+  FK(adopcionId)/Adopciones
+  FK(empleadoId)/Empleados
+  AK(adopcionId, diasDesdeAdopcion)
+
+```
+### Hotel
+```
+Reservas( reservaId, usuarioId, animalId,numeroHabitacion, fechaEntrada, fechaSalida, estado, precioTotal, fechaCancelacion, importeCancelacion, numeroNoches)
+ PK(reservaId)
+ FK(numeroHabitacion)/Habitaciones
+ FK(usuarioId)/Clientes
+ FK(animalId)/Animales
+
+Habitaciones(numeroHabitacion,nombreTipoHabitacion)
+ PK(numeroHabitacion)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+
+TiposHabitaciones(nombreTipoHabitacion, tamañosPermitidos, tarifaPorNoche)
+ PK(nombreTipoHabitacion)
+
+TamañosPermitidosHabitacion(nombreTipoHabitacion, tamaño)
+ PK(nombreTipoHabitacion, tamaño)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+
+Especies(nombreEspecie)
+ PK(nombreEspecie)
+
+EspeciesTiposHabitaciones(especieTipoHabitacionId, nombreTipoHabitacion, nombreEspecie)
+ PK(especieTipoHabitacionId)
+ FK(nombreTipoHabitacion)/TiposHabitaciones
+ FK(nombreEspecie)/Especies
+
+TiposVacunas(nombreTipoVacuna)
+ PK(nombreTipoVacuna)
+
+EspeciesTiposVacunas(especieTipoVacunaId, nombreEspecie, nombreTipoVacuna)
+ PK(especieTipoVacunaId)
+ FK(nombreEspecie)/Especies
+ FK(nombreTipoVacuna)/TiposVacunas
+
+Animales(animalId, nombreEspecie, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(nombreEspecie)/Especies
+  FK(clienteId)/Clientes
+
+ServiciosContratados(servicioContratadoId, reservaId, fecha, precio)
+ PK(servicioContratadoId)
+ FK(reservaId)/Reservas
+
+Incidencias(incidenciaId, reservaId, usuarioId, fechaHora, tipo, descripcion)
+ PK(incidenciaId)
+ FK(reservaId)/Reservas
+ FK(usuarioId)/Empleados
+
+ 
+
+```
+### Sanidad
+```
+Especies(EspecieId, nombre)
+  PK(EspecieId)
+  AK(nombre)
+
+Vacunas(VacunaId, nombre)
+  PK(VacunaId)
+  AK(nombre)
+
+EspeciesVacunas(especieVacunaId, especieId,VacunaId)
+  PK(especieVacunaId)
+  FK(especieId)/Especies
+  FK(vacunaId)/Vacunas
+  AK(especieId, vacunaId)
+
+Animales(animalId, especieId, clienteId, nombre, raza, fechaNacimiento, tamaño, sexo, desparasitado, esterilizado, fechaIngresoRefugio, estado)
+  PK(animalId)
+  FK(especieId)/Especies
+  FK(clienteId)/Clientes
+
+Vacunaciones(vacunacionId, animalId, vacunaId, empleadoId, fechaAdministracion, fechaCaducidad)
+  PK(vacunacionId)
+  FK(animalId)/Animales
+  FK(vacunaId)/Vacunas
+  FK(empleadoId)/Empleados
+  AK(animalId, vacunaId, fechaAdministracion)
+
+RevisionesVeterinarias(revisionVeterinariaId, animalId, empleadoId, fecha, resultado, observaciones)
+  PK(revisionVeterinariaId)
+  FK(animalId)/Animales
+  FK(empleadoId)/Empleados
+```
+### 7.2. Justificación de la estrategia de transformación de jerarquías
+
+La estrategia elegida es una relación para cada clase de la jerarquía. Se crea una relación Usuarios con los atributos comunes y una relación para cada subclase (Clientes y Empleados). La generalización es {Completa, Disjunta}: 
+
+-Completa: todo usuario es cliente o empleado, porque Usuario es abstracta.
+-Disjunta: un usuario no puede ser a la vez cliente y empleado.
+
+Esta estrategia es la que mejor respeta la estructura del modelo conceptual sin generar problemas de datos. Al guardar los atributos comunes (dni, nombre, apellidos, email, telefono y fechaNacimiento) una sola vez en Usuarios, no hay información repetida y la unicidad de dni y email se garantiza para todo el sistema, sea el usuario cliente o empleado. Además, como las asociaciones del Modelo Conceptual apuntan siempre a Cliente (compras, reservas, solicitudes de adopción, propiedad de animales) o a Empleado (ventas, vacunaciones, revisiones, incidencias, gestión de adopciones), disponer de una relación propia para cada subclase permite que sea la propia clave ajena la que asegure que clienteId referencia a un cliente y empleadoId a un empleado, sin necesidad de triggers. También evita valores nulos: rol solo existe en Empleados, donde es obligatorio, y fechaNacimiento es obligatoria en Usuarios (RI.01). Por último, esta estrategia mantiene una correspondencia directa entre cada clase del modelo conceptual y su relación, lo que facilita añadir nuevas subclases en el futuro sin modificar las existentes
+
+## 8. Matriz de trazabilidad MC/SQL
+
+Esta matriz relaciona cada regla de negocio del modelo conceptual con los elementos del modelo tecnológico (MariaDB) que garantizan su cumplimiento. Se distinguen las restricciones definidas en la creación de tablas (1.scripts_tablas_restricciones.sql), y los triggers (4.scripts_triggers.sql), necesarios cuando la regla implica consultar otras filas u otras tablas, algo que un CHECK no permite. (Se ha optado por una fila por regla en lugar de una cuadrícula de X porque al corresponder cada trigger a una única regla, la cuadrícula resultaba muy extensa y poco legible).
+
+| Regla de negocio  | Triggers | Restricciones |
+|---|---|---|
+| **R.N.01** Una adopción por animal | `trg_rn01_adopcion_unica_bi` (BEFORE INSERT Adopcion)<br>`trg_rn01_animal_adoptado_ai` (AFTER INSERT Adopcion) | `UNIQUE (solicitudId)` en Adopcion<br>`ENUM estadoAnimal ('en_refugio', 'adoptado', 'de_cliente')` en Animales |
+| **R.N.02** Vacunas obligatorias para el hotel | `trg_rn02_vacunas_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn02_vacunas_reserva_bu` (BEFORE UPDATE Reservas) | Tabla `VacunaObligatoriaEspecie` (PK compuesta + FKs)<br>`CHECK (fechaCaducidad >= fechaAdministracion)` en Vacunaciones |
+| **R.N.03** Sin solapamiento de reservas | `trg_rn03_solapamiento_bi` (BEFORE INSERT Reservas)<br>`trg_rn03_solapamiento_bu` (BEFORE UPDATE Reservas) | `CHECK (fechaSalida > fechaEntrada)` en Reservas<br>`ENUM estadoReserva` (incluye `'cancelada'`) |
+| **R.N.04** Adoptante mayor de edad | `trg_rn04_adoptante_mayor_bi` (BEFORE INSERT SolicitudAdopcion) | `fechaNacimiento DATE NOT NULL` |
+| **R.N.05** Stock no negativo | `trg_rn05_stock_suficiente_bi` (BEFORE INSERT LineaVenta)<br>`trg_rn05_descontar_stock_ai` (AFTER INSERT LineaVenta)<br>`trg_rn05_stock_no_negativo_bi` (BEFORE INSERT Productos)<br>`trg_rn05_stock_no_negativo_bu` (BEFORE UPDATE Productos) | `CHECK (stock >= 0)` en Productos<br>`CHECK (cantidad > 0)` en LineaVenta |
+| **R.N.06** Habitación adecuada a la mascota | `trg_rn06_habitacion_adecuada_bi` (BEFORE INSERT Reservas)<br>`trg_rn06_habitacion_adecuada_bu` (BEFORE UPDATE Reservas) | Tablas `TipoHabitacionEspecie` y `TipoHabitacionTamano` (PK compuestas + FKs)<br>`ENUM tamano ('pequeño', 'mediano', 'grande')` en Animales |
+| **R.N.07** Límite de solicitudes pendientes | `trg_rn07_limite_pendientes_bi` (BEFORE INSERT SolicitudAdopcion)<br>`trg_rn07_limite_pendientes_bu` (BEFORE UPDATE SolicitudAdopcion) | `ENUM estado ('pendiente', 'aprobada', 'rechazada') DEFAULT 'pendiente'` en SolicitudAdopcion |
+| **R.N.08** Cancelación de reservas | `trg_rn08_cancelacion_bu` (BEFORE UPDATE Reservas) | `CHECK (importeCancelacion >= 0)` en Reservas<br>`importeCancelacion DEFAULT 0.00`, `fechaCancelacion NULL` |
+| **R.N.09** Seguimientos de adopción | `trg_rn09_seguimientos_ai` (AFTER INSERT Adopcion) | FK `adopcionId` → Adopcion `ON DELETE CASCADE` en SeguimientoAdopcion<br>`fechaRealizacion NULL`, `empleadoId NULL` |
+| **R.N.10** Precio total de la reserva | `trg_rn10_precio_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn10_precio_reserva_bu` (BEFORE UPDATE Reservas)<br>`trg_rn10_precio_servicio_ai` (AFTER INSERT ServiciosContratados)<br>`trg_rn10_precio_servicio_au` (AFTER UPDATE ServiciosContratados)<br>`trg_rn10_precio_servicio_ad` (AFTER DELETE ServiciosContratados) | `CHECK (numeroNoches > 0)` y `CHECK (precioTotal >= 0)` en Reservas<br>`CHECK (tarifaPorNoche >= 0)` en TipoHabitacion<br>`CHECK (precio >= 0)` en ServiciosContratados |
+
+Todas las reglas de negocio quedan cubiertas por al menos un elemento SQL, y todos los triggers implementados se corresponden con alguna regla de negocio.

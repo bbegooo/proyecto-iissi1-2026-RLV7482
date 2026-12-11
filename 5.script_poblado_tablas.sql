@@ -129,8 +129,6 @@ INSERT INTO VacunaObligatoriaEspecie (vacunaId, especieId) VALUES
 (3, 2),
 (4, 3);
 
--- R.N.02: Nala (animal 3) y Bola (animal 4) tienen sus vacunas obligatorias
--- vigentes durante las estancias de las reservas del apartado 5.
 INSERT INTO Vacunaciones (
     fechaAdministracion, fechaCaducidad,
     animalId, vacunaId, empleadoId
@@ -138,9 +136,7 @@ INSERT INTO Vacunaciones (
 ('2026-01-15', '2027-01-15', 1, 1, 2),
 ('2026-02-01', '2027-02-01', 1, 2, 2),
 ('2026-06-20', '2027-06-20', 2, 3, 2),
-('2026-03-01', '2027-03-01', 3, 1, 2),
-('2026-03-01', '2027-03-01', 3, 2, 2),
-('2026-05-05', '2027-05-05', 4, 4, 2);
+('2026-05-05', '2026-11-05', 4, 4, 2);
 
 INSERT INTO RevisionesVeterinarias (
     fecha, resultadoRevision, observaciones, animalId, empleadoId
