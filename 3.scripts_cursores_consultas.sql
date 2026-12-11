@@ -62,7 +62,7 @@ JOIN Usuarios U ON E.usuarioId = U.id
 WHERE R.animalId = 1
 ORDER BY fecha DESC;
 
---Consulta 7: R.F.08. Cliente que ha realizado más adopciones:
+-- Consulta 7: R.F.08. Cliente que ha realizado más adopciones:
 SELECT C.id AS clienteId, U.nombre, U.apellidos, COUNT(*) AS numAdopciones
 FROM Clientes C
 JOIN Usuarios U ON C.usuarioId = U.id
@@ -73,7 +73,7 @@ ORDER BY numAdopciones DESC
 LIMIT 1;
 
 -- Consulta 8: R.F.09. Especies que menos se adaptan a la adopción
-  (especie con más seguimientos realizados con resultado desfavorable) :
+-- (especie con más seguimientos realizados con resultado desfavorable) :
 SELECT ES.id AS especieId, ES.nombre AS especie, COUNT(*) AS seguimientosDesfavorables
 FROM SeguimientoAdopcion SG
 JOIN Adopcion AD ON SG.adopcionId = AD.id
@@ -87,7 +87,7 @@ ORDER BY seguimientosDesfavorables DESC
 LIMIT 1;
 
 -- Consulta 9 : R.F.10. Habitaciones libres entre dos fechas para un animal
-   (animal 1, entrada 2026-12-15, salida 2026-12-20) 
+-- (animal 1, entrada 2026-12-15, salida 2026-12-20) 
 SELECT H.id AS habitacionId, H.numero, T.nombre AS tipoHabitacion, T.tarifaPorNoche
 FROM Habitaciones H
 JOIN TipoHabitacion T ON H.tipoHabitacionId = T.id
@@ -104,7 +104,7 @@ AND NOT EXISTS (
 );
 
 -- Consulta 10 : R.F.11. Tarifas del hotel 
-(precio por noche de cada tipo de habitación y de los servicios adicionales)
+-- (precio por noche de cada tipo de habitación y de los servicios adicionales)
 SELECT 'Habitación' AS tipo, nombre AS concepto, tarifaPorNoche AS precio
 FROM TipoHabitacion
 UNION
@@ -113,7 +113,7 @@ FROM ServiciosContratados
 WHERE concepto IS NOT NULL
 ORDER BY tipo, precio;
 
---Consulta 11: R.F.12. Cliente que más reservas ha hecho y su número 
+-- Consulta 11: R.F.12. Cliente que más reservas ha hecho y su número 
 SELECT C.id AS clienteId, U.nombre, U.apellidos, COUNT(*) AS numReservas
 FROM Reservas R
 JOIN Clientes C ON R.clienteId = C.id
