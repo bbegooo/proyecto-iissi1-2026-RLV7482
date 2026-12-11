@@ -842,7 +842,7 @@ Esta estrategia es la que mejor respeta la estructura del modelo conceptual sin 
 
 Esta matriz relaciona cada regla de negocio del modelo conceptual con los elementos del modelo tecnológico (MariaDB) que garantizan su cumplimiento. Se distinguen las restricciones definidas en la creación de tablas (1.scripts_tablas_restricciones.sql), y los triggers (4.scripts_triggers.sql), necesarios cuando la regla implica consultar otras filas u otras tablas, algo que un CHECK no permite. (Se ha optado por una fila por regla en lugar de una cuadrícula de X porque al corresponder cada trigger a una única regla, la cuadrícula resultaba muy extensa y poco legible).
 
-| Regla de negocio  | Triggers | Restricciones |
+| Regla de negocio  | Triggers | Restricciones en Tablas |
 |---|---|---|
 | **R.N.01** Una adopción por animal | `trg_rn01_adopcion_unica_bi` (BEFORE INSERT Adopcion)<br>`trg_rn01_animal_adoptado_ai` (AFTER INSERT Adopcion) | `UNIQUE (solicitudId)` en Adopcion<br>`ENUM estadoAnimal ('en_refugio', 'adoptado', 'de_cliente')` en Animales |
 | **R.N.02** Vacunas obligatorias para el hotel | `trg_rn02_vacunas_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn02_vacunas_reserva_bu` (BEFORE UPDATE Reservas) | Tabla `VacunaObligatoriaEspecie` (PK compuesta + FKs)<br>`CHECK (fechaCaducidad >= fechaAdministracion)` en Vacunaciones |
@@ -855,4 +855,4 @@ Esta matriz relaciona cada regla de negocio del modelo conceptual con los elemen
 | **R.N.09** Seguimientos de adopción | `trg_rn09_seguimientos_ai` (AFTER INSERT Adopcion) | FK `adopcionId` → Adopcion `ON DELETE CASCADE` en SeguimientoAdopcion<br>`fechaRealizacion NULL`, `empleadoId NULL` |
 | **R.N.10** Precio total de la reserva | `trg_rn10_precio_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn10_precio_reserva_bu` (BEFORE UPDATE Reservas)<br>`trg_rn10_precio_servicio_ai` (AFTER INSERT ServiciosContratados)<br>`trg_rn10_precio_servicio_au` (AFTER UPDATE ServiciosContratados)<br>`trg_rn10_precio_servicio_ad` (AFTER DELETE ServiciosContratados) | `CHECK (numeroNoches > 0)` y `CHECK (precioTotal >= 0)` en Reservas<br>`CHECK (tarifaPorNoche >= 0)` en TipoHabitacion<br>`CHECK (precio >= 0)` en ServiciosContratados |
 
-Todas las reglas de negocio quedan cubiertas por al menos un elemento SQL, y todos los triggers implementados se corresponden con alguna regla de negocio.
+Todas las reglas de negocio cuentan con al menos un elemento SQL que las implementa, y todos los triggers se corresponden con alguna regla de negocio.
