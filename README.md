@@ -548,7 +548,7 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 #### ** E06 · Habitación adecuada a la mascota**
 > * **Situación:**   Simba es un gato mediano y Rocky un perro grande. La habitación 201 es de tipo felino (gatos pequeños y medianos) y la 202 es para perros pequeños. Se intenta reservar la 201 para Rocky (r1) y la 202 para Rocky (r2).
-<img src="diagramas_objetos/DO-E6.jpg" alt="E02" width="600">
+<img src="diagramas_objetos/EO6-R.N.06-DIAGRAMA-OBJETOS.drawio.png" alt="E02" width="600">
 
 #### ** E07 · Límite de solicitudes pendientes**
 > * **Situación:**   David tiene dos solicitudes pendientes (por Tom y por Lola) e intenta presentar una tercera por Max.
