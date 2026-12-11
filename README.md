@@ -844,7 +844,7 @@ Esta matriz relaciona cada regla de negocio del modelo conceptual con los elemen
 
 | Regla de negocio  | Triggers | Restricciones |
 |---|---|---|
-| **R.N.01** Una adopción por animal | trg_rn01_adopcion_unica_bi (BEFORE INSERT Adopcion)<br>trg_rn01_animal_adoptado_ai (AFTER INSERT Adopcion) | UNIQUE (solicitudId) en Adopcion<br>ENUM estadoAnimal (en_refugio, adoptado, de_cliente) en Animales |
+| **R.N.01** Una adopción por animal | `trg_rn01_adopcion_unica_bi` (BEFORE INSERT Adopcion)<br>`trg_rn01_animal_adoptado_ai` (AFTER INSERT Adopcion) | `UNIQUE (solicitudId)` en Adopcion<br>`ENUM estadoAnimal ('en_refugio', 'adoptado', 'de_cliente')` en Animales |
 | **R.N.02** Vacunas obligatorias para el hotel | `trg_rn02_vacunas_reserva_bi` (BEFORE INSERT Reservas)<br>`trg_rn02_vacunas_reserva_bu` (BEFORE UPDATE Reservas) | Tabla `VacunaObligatoriaEspecie` (PK compuesta + FKs)<br>`CHECK (fechaCaducidad >= fechaAdministracion)` en Vacunaciones |
 | **R.N.03** Sin solapamiento de reservas | `trg_rn03_solapamiento_bi` (BEFORE INSERT Reservas)<br>`trg_rn03_solapamiento_bu` (BEFORE UPDATE Reservas) | `CHECK (fechaSalida > fechaEntrada)` en Reservas<br>`ENUM estadoReserva` (incluye `'cancelada'`) |
 | **R.N.04** Adoptante mayor de edad | `trg_rn04_adoptante_mayor_bi` (BEFORE INSERT SolicitudAdopcion) | `fechaNacimiento DATE NOT NULL` |
