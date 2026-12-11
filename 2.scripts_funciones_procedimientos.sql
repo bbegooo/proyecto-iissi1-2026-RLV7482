@@ -361,8 +361,13 @@ END//
 DELIMITER ;
 
 -- Prueba de que Procedimiento 3 funciona:
+-- Primero: Pasar la solicitud 3 (de Misu, animalId = 2) a 'aprobada'
+-- UPDATE SolicitudAdopcion
+-- SET estado = 'aprobada'
+-- WHERE id = 3;
+-- Después: Formalizar la adopción pasando animalId = 2
 -- SET @adopcionId = 0;
--- CALL pFormalizarAdopcion(1, @adopcionId);
+-- CALL pFormalizarAdopcion(2, @adopcionId);
 -- SELECT @adopcionId AS adopcionId;
 
 -- Para comprobar las tablas afectadas por este procedimiento;
