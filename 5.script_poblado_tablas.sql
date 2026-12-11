@@ -1,11 +1,19 @@
-INSERT INTO Usuarios (nombre, apellidos, dni, fechaNacimiento, telefono, email) VALUES
-('Cayetano', 'Martínez Ruiz', '12345678A', '2026-12-03', '600111222', 'cayetano.martinez@refugio.es'),
-('Carlos', 'Gómez Rodríguez', '23456789B', '2007-11-08', '600222333', 'carlos.gomez@refugio.es'),
-('Elena', 'Sánchez López', '34567890C', '2008-10-20', '600333444', 'elena.sanchez@refugio.es'),
-('Javier', 'López Díaz', '45678901D', '2006-05-15', '600444555', 'javier.torres@correo.es'),
-('Sofía', 'Navarro Gil', '56789012E','2012-01-31', '600555666', 'sofia.navarro@correo.es'),
-('Begoña', 'Domínguez Requena', '37829385M','2001-03-30', '699633554', 'mdolores.mm@correo.es'),
-('Dolores', 'Romero Castro', '67890123F', '2005-04-26', '600666777', 'lola.romero@correo.es');
+-- =====================================================================
+-- 5.script_poblado_tablas.sql
+-- Se ejecuta DESPUÉS de las tablas (1) y de los triggers (4), por lo que
+-- los datos cumplen las reglas de negocio (R.N.01 - R.N.10).
+-- =====================================================================
+
+-- 1. USUARIOS, EMPLEADOS Y CLIENTES
+
+INSERT INTO Usuarios (nombre, apellidos, dni, telefono, email) VALUES
+('Cayetano', 'Martínez Ruiz', '12345678A', '600111222', 'cayetano.martinez@refugio.es'),
+('Carlos', 'Gómez Rodríguez', '23456789B', '600222333', 'carlos.gomez@refugio.es'),
+('Elena', 'Sánchez López', '34567890C', '600333444', 'elena.sanchez@refugio.es'),
+('Javier', 'López Díaz', '45678901D', '600444555', 'javier.torres@correo.es'),
+('Sofía', 'Navarro Gil', '56789012E', '600555666', 'sofia.navarro@correo.es'),
+('Begoña', 'Domínguez Requena', '37829385M', '699633554', 'mdolores.mm@correo.es'),
+('Dolores', 'Romero Castro', '67890123F', '600666777', 'lola.romero@correo.es');
 
 -- Empleados (usuarios 1 a 3)
 INSERT INTO Empleados (usuarioId, rol) VALUES
@@ -44,6 +52,7 @@ INSERT INTO Ventas (fechaHora, total, metodoPago, usuarioId) VALUES
 ('2026-10-18 17:05:00', 50.20, 'tarjeta', 4),
 ('2026-10-22 12:40:00', 24.20, 'efectivo', 5);
 
+-- R.N.05: al insertar cada línea, el trigger descuenta las unidades del stock.
 INSERT INTO LineaVenta (cantidad, precio, ventaId, productoId) VALUES
 (1, 34.50, 1, 1),
 (1, 18.00, 1, 3),
@@ -61,7 +70,7 @@ INSERT INTO LineaVenta (cantidad, precio, ventaId, productoId) VALUES
 INSERT INTO Especies (nombre) VALUES
 ('Perro'),
 ('Gato'),
-('Conejo'), 
+('Conejo'),
 ('Huron'),
 ('Cobaya');
 
@@ -80,30 +89,30 @@ INSERT INTO Animales (
 ('Kiko', 'Albino', '2023-10-11', 'pequeño', 'macho', TRUE, FALSE, NULL, 'de_cliente', 4, 3),
 ('Chispa', 'Pelo largo / Sheltie', '2025-01-28', 'pequeño', 'hembra', TRUE, FALSE, '2025-09-12', 'en_refugio', 5, NULL);
 
+-- R.N.04 y R.N.07: los solicitantes son clientes mayores de edad y ninguno supera 2 pendientes.
 INSERT INTO SolicitudAdopcion (fecha, estado, animalId, usuarioId) VALUES
 ('2025-03-01', 'aprobada', 3, 4),
 ('2026-09-15', 'pendiente', 1, 5),
-('2026-10-12', 'aprobada', 4, 1),
-('2026-12-09', 'aprobada', 2, 2),
 ('2026-09-20', 'rechazada', 2, 6);
 
+-- R.N.01 y R.N.09: al formalizar la adopción, el trigger marca el animal como
+-- 'adoptado' y crea los dos seguimientos (30 y 90 días).
 INSERT INTO Adopcion (fechaAdopcion, numero, solicitudId) VALUES
-('2025-03-10', 'ADP-2025-001', 1),
-('2026-10-12', 'ADP-2026-012', 2),
-('2026-12-09', 'ADP-2026-009', 3);
+('2025-03-10', 'ADP-2025-001', 1);
 
-INSERT INTO SeguimientoAdopcion (
-    diasDesdeAdopcion, fechaPrevista, fechaRealizacion,
-    resultado, observaciones, adopcionId, empleadoId
-) VALUES
-(30, '2025-04-09', '2025-04-09', 'Favorable', 'Adaptación excelente al hogar y al paseo.', 1, 3),
-(90, '2025-06-08', NULL, 'Pendiente', 'Programada visita telefónica de control.', 1, 1),
+-- Los seguimientos ya existen (creados por el trigger de R.N.09): se completan sus datos.
+UPDATE SeguimientoAdopcion
+SET fechaRealizacion = '2025-04-09',
+    resultado = 'Favorable',
+    observaciones = 'Adaptación excelente al hogar y al paseo.',
+    empleadoId = 3
+WHERE adopcionId = 1 AND diasDesdeAdopcion = 30;
 
-(30, '2026-11-12', '2026-10-12', 'Favorable', 'Cistitis crónica por estrés, revisar.', 2, 3),
-(90, '2027-01-11', NULL, 'Pendiente', 'Programada visita para ver el estado del animal.', 2, 1),
-
-(30, '2027-01-08', '2026-12-09', 'Favorable', 'Adaptación regular, tiene ansiedad.', 3, 3),
-(90, '2027-04-07', NULL, 'Pendiente', 'Programada visita telefónica de control.', 3, 1);
+UPDATE SeguimientoAdopcion
+SET resultado = 'Pendiente',
+    observaciones = 'Programada visita telefónica de control.',
+    empleadoId = 1
+WHERE adopcionId = 1 AND diasDesdeAdopcion = 90;
 
 
 -- 4. SANIDAD
@@ -161,23 +170,26 @@ INSERT INTO Habitaciones (numero, tipoHabitacionId) VALUES
 ('H-201', 2),
 ('H-301', 3);
 
+-- R.N.10: precioTotal = noches x tarifa + servicios (el trigger lo calcula;
+-- los valores indicados coinciden con el resultado final):
+--   reserva 1: 4 x 14 + 15 = 71 | reserva 2: 3 x 28 + 10 = 94 | reserva 3: 3 x 14 = 42
 INSERT INTO Reservas (
     fechaEntrada, fechaSalida, estadoReserva, precioTotal,
     fechaCancelacion, importeCancelacion, numeroNoches,
     clienteId, animalId, tipoHabitacionId, habitacionId
 ) VALUES
 (
-    '2026-11-25', '2026-11-29', 'en_curso', 56.00,
+    '2026-11-25', '2026-11-29', 'en_curso', 71.00,
     NULL, 0.00, 4,
     2, 4, 3, 4
 ),
 (
-    '2026-12-20', '2026-12-23', 'confirmada', 84.00,
+    '2026-12-20', '2026-12-23', 'confirmada', 94.00,
     NULL, 0.00, 3,
     1, 3, 1, 1
 ),
 (
-    '2026-08-01', '2026-08-04', 'finalizada', 60.00,
+    '2026-08-01', '2026-08-04', 'finalizada', 42.00,
     NULL, 0.00, 3,
     2, 4, 3, 4
 );
@@ -189,5 +201,4 @@ INSERT INTO ServiciosContratados (concepto, fecha, precio, reservaId) VALUES
 INSERT INTO Incidencias (
     fechaHora, tipoIncidencia, descripcion, reservaId, empleadoId
 ) VALUES
-('2026-11-26 09:15:00', 'otro', 'Comió algo menos de heno por la mañana; recuperado por la tarde.', 1, 3),
-('2027-03-31 12:46:00', 'pelea', 'Se ha comido la oreja de otro perrito', 2, 2);
+('2026-11-26 09:15:00', 'otro', 'Comió algo menos de heno por la mañana; recuperado por la tarde.', 1, 3);
