@@ -123,4 +123,46 @@ GROUP BY C.id, U.nombre, U.apellidos
 ORDER BY numReservas DESC
 LIMIT 1;
 
+-- Consulta 12: R.F.13. Listar las entradas y salidas del dia
+SELECT a.nombre, u.nombre, r.fechaEntrada, r.fechaSalida
+FROM reservas r
+JOIN animales a ON r.animalId=a.id
+LEFT JOIN clientes c ON a.clienteId=c.id
+LEFT JOIN usuarios u ON c.usuarioId=u.id
+WHERE r.fechaEntrada = CURDATE() OR r.fechaSalida= CURDATE();
+
+-- Consulta 13: R.F.14. Calcular la ocupacion total del hotel en el momento
+SELECT COUNT(DISTINCT r.habitacionId) * 100 / COUNT(DISTINCT h.id) AS porcentajeOcupacion
+FROM habitaciones h
+LEFT JOIN reservas r 
+	ON r.habitacionId= h.id 
+	AND CURDATE() BETWEEN r.fechaEntrada AND r.fechaSalida;
+
+-- Consulta 14: R.F.15. Listar las incidencias de una instancia
+SELECT i.*
+FROM incidencias i
+JOIN reservas r ON i.reservaId = r.id
+JOIN animales a ON r.animalId = a.id; 
+
+-- Consulta 15: R.F.16. Calcular el animal con más visitas al hospital y su número
+SELECT a.nombre, a.id, COUNT(r.id) AS visitas
+FROM animales a
+JOIN revisionesveterinarias r ON a.id = r.animalId
+GROUP BY a.id, a.nombre
+ORDER BY visitas DESC
+LIMIT 1;
+
+-- Consulta 16: R.F.17. Calcular el numero de mascotas de cada cliente 
+SELECT c.id, COUNT(a.id) AS numMascotas
+FROM clientes c
+LEFT JOIN animales a ON a.clienteId= c.id
+GROUP BY c.id
+;
+
+-- Consulta 17: R.F.18. Listar las vacunas proximas a caducar
+SELECT vacunas.id, vacunas.nombre
+FROM vacunas
+JOIN vacunaciones ON vacunas.id=vacunaciones.vacunaId
+WHERE vacunaciones.fechaCaducidad BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+;
 
