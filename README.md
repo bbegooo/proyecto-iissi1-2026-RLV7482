@@ -504,7 +504,7 @@ El precio total de una reserva es el número de noches multiplicado por la tarif
 
 ## 
 
-## **5\. Modelo Condeptual**
+## **5\. Modelo Conceptual**
 
 ### 5.1. Diagramas de clases UML
 
