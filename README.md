@@ -283,9 +283,7 @@ flowchart LR
 
 > * **Como:** dependiente  
 > * **Quiero:** almacenar los datos de cada cliente  
-> * **Para:** gestionar sus compras, reservas y adopciones  
-> * **Prueba de aceptación:**  
-  * La fecha de nacimiento es obligatoria (necesaria para **R.N.04**).
+> * **Para:** gestionar sus compras, reservas y adopciones
 
 ##### **R.I.02. Información del personal**
 
